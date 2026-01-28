@@ -42,7 +42,7 @@ class _AccueilState extends State<Accueil> {
   }
 
   //  Ceci est ma partie algorithme
-  
+
   double calculerMoyenne() {
     double somme = 0;
     for (int i = 0; i < listeEtudiants.length; i++) {
@@ -134,13 +134,13 @@ class _AccueilState extends State<Accueil> {
           ElevatedButton(
             onPressed: () {
               if (listeEtudiants.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Aucun étudiant"))
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text("Aucun étudiant")));
               } else {
                 double moyenne = calculerMoyenne();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Moyenne : $moyenne /20"))
+                  SnackBar(content: Text("Moyenne : $moyenne /20")),
                 );
               }
             },
@@ -149,13 +149,17 @@ class _AccueilState extends State<Accueil> {
           ElevatedButton(
             onPressed: () {
               if (listeEtudiants.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Aucun étudiant"))
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text("Aucun étudiant")));
               } else {
                 Etudiant e = trouverMeilleureNote();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Meilleur : ${e.prenom} ${e.nom} avec ${e.noteFinale}/20"))
+                  SnackBar(
+                    content: Text(
+                      "Meilleur : ${e.prenom} ${e.nom} avec ${e.noteFinale}/20",
+                    ),
+                  ),
                 );
               }
             },
@@ -164,13 +168,17 @@ class _AccueilState extends State<Accueil> {
           ElevatedButton(
             onPressed: () {
               if (listeEtudiants.isEmpty) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Aucun étudiant"))
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text("Aucun étudiant")));
               } else {
                 Etudiant e = trouverPlusFaibleNote();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Plus faible : ${e.prenom} ${e.nom} avec ${e.noteFinale}/20"))
+                  SnackBar(
+                    content: Text(
+                      "Plus faible : ${e.prenom} ${e.nom} avec ${e.noteFinale}/20",
+                    ),
+                  ),
                 );
               }
             },
@@ -188,7 +196,9 @@ class _AccueilState extends State<Accueil> {
         child: Column(
           children: [
             Text(
-              indexModification == null ? "AJOUTER UN ÉTUDIANT" : "MODIFIER UN ÉTUDIANT",
+              indexModification == null
+                  ? "AJOUTER UN ÉTUDIANT"
+                  : "MODIFIER UN ÉTUDIANT",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 20),
@@ -240,10 +250,13 @@ class _AccueilState extends State<Accueil> {
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                if (matricule.text.isEmpty || nom.text.isEmpty ||
-                    prenom.text.isEmpty || classe.text.isEmpty || note.text.isEmpty) {
+                if (matricule.text.isEmpty ||
+                    nom.text.isEmpty ||
+                    prenom.text.isEmpty ||
+                    classe.text.isEmpty ||
+                    note.text.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Veuillez remplir tous les champs"))
+                    SnackBar(content: Text("Veuillez remplir tous les champs")),
                   );
                 } else {
                   if (indexModification == null) {
@@ -252,21 +265,23 @@ class _AccueilState extends State<Accueil> {
                       nom.text,
                       prenom.text,
                       classe.text,
-                      double.parse(note.text)
+                      double.parse(note.text),
                     );
                     listeEtudiants.add(e);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Étudiant ajouté"))
-                    );
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text("Étudiant ajouté")));
                   } else {
-                    listeEtudiants[indexModification!].matricule = matricule.text;
+                    listeEtudiants[indexModification!].matricule =
+                        matricule.text;
                     listeEtudiants[indexModification!].nom = nom.text;
                     listeEtudiants[indexModification!].prenom = prenom.text;
                     listeEtudiants[indexModification!].classe = classe.text;
-                    listeEtudiants[indexModification!].noteFinale = double.parse(note.text);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Étudiant modifié"))
-                    );
+                    listeEtudiants[indexModification!].noteFinale =
+                        double.parse(note.text);
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text("Étudiant modifié")));
                   }
                   viderChamps();
                   afficherListe = true;
@@ -274,8 +289,10 @@ class _AccueilState extends State<Accueil> {
                   setState(() {});
                 }
               },
-              child: Text(indexModification == null ? "Enregistrer" : "Modifier"),
-            )
+              child: Text(
+                indexModification == null ? "Enregistrer" : "Modifier",
+              ),
+            ),
           ],
         ),
       ),
@@ -306,7 +323,9 @@ class _AccueilState extends State<Accueil> {
               child: Text(e.noteFinale.toString()),
             ),
             title: Text("${e.prenom} ${e.nom}"),
-            subtitle: Text("Matricule: ${e.matricule}\nClasse: ${e.classe}\nStatut: $statut"),
+            subtitle: Text(
+              "Matricule: ${e.matricule}\nClasse: ${e.classe}\nStatut: $statut",
+            ),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -323,7 +342,7 @@ class _AccueilState extends State<Accueil> {
                   onPressed: () {
                     listeEtudiants.removeAt(index);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Étudiant supprimé"))
+                      SnackBar(content: Text("Étudiant supprimé")),
                     );
                     setState(() {});
                   },
